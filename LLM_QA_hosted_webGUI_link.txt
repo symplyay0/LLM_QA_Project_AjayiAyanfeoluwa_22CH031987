@@ -1,4 +1,4 @@
 Name: Ajayi Ayanfeoluwa Oluwapamilerin
 Matric number: 22CH031987
 Live URL: <ADD AFTER DEPLOYMENT>
-GitHub repo: <ADD AFTER PUSHING>
+GitHub repo: https://github.com/symplyay0/LLM_QA_Project_AjayiAyanfeoluwa_22CH031987.git
