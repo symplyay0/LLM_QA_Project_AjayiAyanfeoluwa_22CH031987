@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM QA System</title>
+</head>
+
+<body style="
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:#0d0d0d;
+    color:#e6e6e6;
+">
+
+    <div style="
+        max-width: 650px;
+        margin: 50px auto;
+        background:#1a1a1a;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+        border: 1px solid #333;
+    ">
+
+        <h2 style="
+            text-align: center;
+            margin-bottom: 25px;
+            color:#ffffff;
+            font-size: 26px;
+            font-weight: 600;
+        ">
+            🔮 LLM Question-Answering System
+        </h2>
+
+        <form method="POST" style="display:flex; flex-direction:column; gap:15px;">
+            <label for="question" style="font-weight:500; color:#cccccc;">Enter your question:</label>
+
+            <textarea 
+                id="question"
+                name="question"
+                required
+                placeholder="Type your question here..."
+                style="
+                    width:100%;
+                    min-height:100px;
+                    padding:12px;
+                    border-radius:10px;
+                    border:1px solid #444;
+                    background:#0f0f0f;
+                    color:#e6e6e6;
+                    font-size:15px;
+                    resize: vertical;
+                    outline:none;
+                    transition:0.25s;
+                "
+                onfocus="this.style.borderColor='#4da6ff';"
+                onblur="this.style.borderColor='#444';"
+            ></textarea>
+
+            <button type="submit" style="
+                padding:12px;
+                background:#0066ff;
+                border:none;
+                border-radius:10px;
+                color:white;
+                font-size:17px;
+                font-weight:500;
+                cursor:pointer;
+                transition:0.25s;
+            "
+            onmouseover="this.style.background='#1a75ff';"
+            onmouseout="this.style.background='#0066ff';"
+            >
+                Ask the LLM
+            </button>
+        </form>
+
+        {% if processed_question %}
+        <div style="
+            margin-top:30px;
+            padding:18px;
+            background:#141414;
+            border-left:4px solid #1a75ff;
+            border-radius:10px;
+        ">
+            <h3 style="margin:0 0 10px 0; color:#4da6ff;">Processed Question:</h3>
+            <p style="margin:0; color:#bbbbbb;">{{ processed_question }}</p>
+        </div>
+        {% endif %}
+
+        {% if api_response %}
+        <div style="
+            margin-top:25px;
+            padding:18px;
+            background:#111a26;
+            border-left:4px solid #0099ff;
+            border-radius:10px;
+        ">
+            <h3 style="margin:0 0 10px 0; color:#33bbff;">LLM Response:</h3>
+            <p style="margin:0; color:#d9d9d9;">{{ api_response }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
